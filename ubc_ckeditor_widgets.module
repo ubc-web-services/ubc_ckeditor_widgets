@@ -9,8 +9,9 @@ use Drupal\Component\Utility\Color;
 
 /**
  * Implements hook_page_attachments_alter().
+ * @param array<string, mixed> $page
  */
-function ubc_ckeditor_widgets_page_attachments_alter(array &$page) {
+function ubc_ckeditor_widgets_page_attachments_alter(array &$page): void {
 
   // Attaches css assets globally.
   $page['#attached']['library'][] = 'ubc_ckeditor_widgets/ubc_ckeditor_widgets.ui';
@@ -64,7 +65,7 @@ function ubc_ckeditor_widgets_page_attachments_alter(array &$page) {
       // Parse the newline-separated value|key pairs.
       $pairs = explode("\n", $key_value_pairs);
       foreach ($pairs as $pair) {
-        list($value, $key) = explode('|', $pair, 2);
+        [$value, $key] = explode('|', $pair, 2);
         $settings[convertToCamelCase($field)][] = [
           'label' => trim($key),
           'value' => trim($value),
@@ -83,8 +84,9 @@ function ubc_ckeditor_widgets_page_attachments_alter(array &$page) {
 
 /**
  * Implements hook_page_attachments().
+ * @param array<string, mixed> $attachments
  */
-function ubc_ckeditor_widgets_page_attachments(array &$attachments) {
+function ubc_ckeditor_widgets_page_attachments(array &$attachments): void {
   $config = \Drupal::config('ubc_ckeditor_widgets.settings');
   $primary_color = $config->get('primary_color') ?? '#002145';
   $secondary_color = $config->get('secondary_color') ?? '#e0e0e0';
