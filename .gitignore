@@ -1,3 +1,15 @@
 node_modules
 .DS_Store
 .parcel-cache
+
+# Development source maps.
+*.map
+
+# Visual Regression Testing
+test-results/
+playwright-report/
+
+# DDEV
+/recipes/
+/vendor/
+/web/
