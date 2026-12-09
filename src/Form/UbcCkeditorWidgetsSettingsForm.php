@@ -176,7 +176,7 @@ class UbcCkeditorWidgetsSettingsForm extends ConfigFormBase
 
                 $pairs = explode("\n", $value);
                 foreach ($pairs as $pair) {
-                    [$class, $key] = explode('|', $pair, 2);
+                    list($class, $key) = explode('|', $pair, 2);
                     // Validate the class.
                     if (!preg_match('/^[a-zA-Z][a-zA-Z0-9\-_]*$/', trim($class))) {
                         $form_state->setErrorByName($field_name, $this->t('The class "%class" is not valid. It must be a valid CSS class name without a leading dot.', ['%class' => $class]));
