@@ -9,7 +9,7 @@
     "build": "webpack"
   },
   "devDependencies": {
-    "ckeditor5": "^47.6.0",
+    "ckeditor5": "^47.7.7",
     "raw-loader": "^4.0.2",
     "terser-webpack-plugin": "^5.2.0",
     "webpack": "^5.51.1",
